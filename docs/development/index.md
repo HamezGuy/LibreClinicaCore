@@ -9,3 +9,4 @@ community.
 | [Set Up a Development Machine](development/dev-machine.md)    | Description of steps necessary for setting up a development environment for LibreClinica. |
 | [Using Containers for Development](development/containers.md) | Description how to use containers for development                                         |
 | [Development Workflows](development/developer.md)             | Information about LibreClinica development and contribution workflows                     |
+| [Japanese Interface](development/japanese-interface.md)       | Locale resolution, missing resources and tests for the Java web application                |
