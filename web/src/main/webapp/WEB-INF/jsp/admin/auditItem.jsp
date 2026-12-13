@@ -15,6 +15,7 @@
 </head>
 
 	<body>
+	<jsp:include page="../include/interface-language.jsp"/>
 	<c:choose>
 	<c:when test="${fn:length(itemAudits)>0}">
 	<table border="0"><tr><td width="20">&nbsp;</td><td>

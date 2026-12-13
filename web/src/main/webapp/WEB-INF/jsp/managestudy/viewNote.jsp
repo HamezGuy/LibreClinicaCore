@@ -24,6 +24,7 @@
 
 </head>
 <body class="popup_BG" style="margin: 0px 12px 0px 12px;">
+<jsp:include page="../include/interface-language.jsp"/>
 
 
 <!-- Alert Box -->
@@ -81,7 +82,7 @@
 	<c:when test="${singleNote.event.id > 0}">
 	<c:out value="${singleNote.event.name}"/>
 	</c:when>
-	<c:otherwise>N/A
+	<c:otherwise><fmt:message key="na" bundle="${resword}"/>
 	</c:otherwise>
 	</c:choose>
 	</td>
@@ -93,7 +94,7 @@
 	<c:when test="${singleNote.event.id>0}">
 	<fmt:formatDate value="${singleNote.event.dateStarted}" pattern="${dteFormat}"/>&nbsp;
 	</c:when>
-	<c:otherwise>N/A
+	<c:otherwise><fmt:message key="na" bundle="${resword}"/>
 	</c:otherwise>
 	</c:choose>
 	</td>
@@ -103,7 +104,7 @@
 	<c:when test="${singleNote.crfName != ''}">
 	<c:out value="${singleNote.crfName}"/>
 	</c:when>
-	<c:otherwise>N/A
+	<c:otherwise><fmt:message key="na" bundle="${resword}"/>
 	</c:otherwise>
 	</c:choose>
 	</td>
@@ -154,7 +155,7 @@
 
 		<b><c:out value="${singleNote.description}"/></b>
         </div>
-		<div style="float: right; padding-left: 30px;"><b><fmt:message key="last_update" bundle="${resword}"/>:</b> <fmt:formatDate value="${singleNote.updatedDate}" pattern="${dteFormat}"/> by <c:out value="${singleNote.owner.name}"/></div>
+		<div style="float: right; padding-left: 30px;"><b><fmt:message key="last_update" bundle="${resword}"/>:</b> <fmt:formatDate value="${singleNote.updatedDate}" pattern="${dteFormat}"/> <fmt:message key="updated_by" bundle="${resword}"/>: <c:out value="${singleNote.owner.name}"/></div>
 		</td>
 	   </tr>
 	   <tr class="aka_stripes">
@@ -173,7 +174,7 @@
 	<!-- First post , the note itself-->
 	<!--  <tr>
 		<td class="table_cell_left" bgcolor="#f5f5f5" width="50%" valign="top"><b><c:out value="${singleNote.description}"/></b></td>
-		<td class="table_cell_left" bgcolor="#f5f5f5" width="25%" valign="top" nowrap><fmt:formatDate value="${singleNote.createdDate}" pattern="${dteFormat}"/> by <c:out value="${singleNote.owner.name}"/></td>
+		<td class="table_cell_left" bgcolor="#f5f5f5" width="25%" valign="top" nowrap><fmt:formatDate value="${singleNote.createdDate}" pattern="${dteFormat}"/><br/><fmt:message key="created_by" bundle="${resword}"/>: <c:out value="${singleNote.owner.name}"/></td>
 		<td class="table_cell_left" bgcolor="#f5f5f5" align="right" width="25%" valign="top" nowrap><fmt:message key="status" bundle="${resword}"/>: <c:out value="${singleNote.resStatus.name}"/></td>
 	   </tr>
 	  <tr>
@@ -186,14 +187,14 @@
 	<c:forEach var="child" items="${singleNote.children}" varStatus="status">
 	   <tr>
 		<td class="table_cell_left" bgcolor="#f5f5f5" width="50%" valign="top"><b><c:out value="${child.description}"/></b></td>
-		<td class="table_cell_left" bgcolor="#f5f5f5" width="25%" valign="top" nowrap><fmt:formatDate value="${child.createdDate}" pattern="${dteFormat}"/> by <c:out value="${child.owner.name}"/></td>
+		<td class="table_cell_left" bgcolor="#f5f5f5" width="25%" valign="top" nowrap><fmt:formatDate value="${child.createdDate}" pattern="${dteFormat}"/><br/><fmt:message key="created_by" bundle="${resword}"/>: <c:out value="${child.owner.name}"/></td>
 		<td class="table_cell_left" bgcolor="#f5f5f5" align="right" width="25%" valign="top" nowrap><fmt:message key="status" bundle="${resword}"/>: <c:out value="${child.resStatus.name}"/></td>
 	   </tr>
 
 	   <c:if test="${child.assignedUserId > 0}">
            <tr>
               <td class="table_cell_left" colspan="3">
-                 <b>Assigned to:</b> <c:out value="${child.assignedUser.firstName}"/> <c:out value="${child.assignedUser.lastName}"/> (<c:out value ="${child.assignedUser.name}"/>)
+                 <b><fmt:message key="Assigned_to" bundle="${resword}"/>:</b> <c:out value="${child.assignedUser.firstName}"/> <c:out value="${child.assignedUser.lastName}"/> (<c:out value ="${child.assignedUser.name}"/>)
               </td>
            </tr>
        </c:if>

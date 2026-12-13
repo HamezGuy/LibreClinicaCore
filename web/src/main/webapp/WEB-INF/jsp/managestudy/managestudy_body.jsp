@@ -27,7 +27,7 @@
 <jsp:useBean id="audits" scope="request" class="java.util.ArrayList" />
 
 <html>
-<head><title>Manage Study</title>
+<head><title><fmt:message key="manage_study" bundle="${resworkflow}"/></title>
     <script type="text/JavaScript" language="JavaScript" src="includes/Tabs.js"></script>
     <script type="text/JavaScript" language="JavaScript" src="includes/global_functions_javascript.js"></script>
     <script type="text/JavaScript" language="JavaScript" src="includes/CalendarPopup.js"></script>
@@ -41,19 +41,20 @@
     <script type="text/JavaScript" language="JavaScript" src="includes/prototype.js"></script>
 </head>
 <body>
+<jsp:include page="../include/interface-language.jsp"/>
 <h1><span class="title_manage"><fmt:message key="manage_study" bundle="${resworkflow}"/></span></h1>
 <noscript class="noscript">
     <ul>
-        <li><a href="ListStudySubjects">Subjects</a></li>
-        <li><a href="ListSubjectGroupClass">Groups</a></li>
-        <li><a href="ViewStudyEvents?module=manage">Events</a></li>
-        <li><a href="ListDiscNotesSubjectServlet?module=manage">Notes & Discrepancies</a></li>
-        <li><a href="ViewRuleAssignment">Rules</a></li>
-        <li><a href="ListStudyUser">Users</a></li>
-        <li><a href="ListSite">Sites</a></li>
-        <li><a href="ListEventDefinition">Event Definitions</a></li>
-        <li><a href="ListCRF?module=manage">CRFs</a></li>
-        <li><a href="AuditLogStudy">View Study Audit Logs</a></li>
+        <li><a href="ListStudySubjects"><fmt:message key="nav_subjects" bundle="${resword}"/></a></li>
+        <li><a href="ListSubjectGroupClass"><fmt:message key="nav_groups" bundle="${resword}"/></a></li>
+        <li><a href="ViewStudyEvents?module=manage"><fmt:message key="events" bundle="${resword}"/></a></li>
+        <li><a href="ListDiscNotesSubjectServlet?module=manage"><fmt:message key="nav_notes_and_discrepancies" bundle="${resword}"/></a></li>
+        <li><a href="ViewRuleAssignment"><fmt:message key="nav_rules" bundle="${resword}"/></a></li>
+        <li><a href="ListStudyUser"><fmt:message key="nav_users" bundle="${resword}"/></a></li>
+        <li><a href="ListSite"><fmt:message key="nav_sites" bundle="${resword}"/></a></li>
+        <li><a href="ListEventDefinition"><fmt:message key="nav_event_definitions" bundle="${resword}"/></a></li>
+        <li><a href="ListCRF?module=manage"><fmt:message key="nav_crfs" bundle="${resword}"/></a></li>
+        <li><a href="AuditLogStudy"><fmt:message key="view_study_audit_log" bundle="${resword}"/></a></li>
     </ul>
 </noscript>
 <%-- 3057 removed this: <span style="font-size:12px"><fmt:message key="select_to_manage" bundle="${restext}"/></span>--%>

@@ -64,6 +64,7 @@
 </head>
 
 <body class="popup_BG" style="margin: 0px 12px 0px 12px;" onload="window.scrollTo(0,'<c:out value="${y}"/>');javascript:setStatusWithId('<c:out value="${typeID0}"/>','0','<c:out value="${whichResStatus}"/>','<fmt:message key="New" bundle="${resterm}"/>','<fmt:message key="Updated" bundle="${resterm}"/>','<fmt:message key="Resolution_Proposed" bundle="${resterm}"/>','<fmt:message key="Closed" bundle="${resterm}"/>','<fmt:message key="Not_Applicable" bundle="${resterm}"/>');javascript:refreshSource('<c:out value="${refresh}"/>', '/ViewNotes?');">
+<jsp:include page="../include/interface-language.jsp"/>
 
 
 <!-- Alert Box -->
@@ -116,7 +117,7 @@
                         <c:when test="${studyEvent != null}">
                             <c:out value="${studyEvent.name}"/>
                         </c:when>
-                        <c:otherwise>N/A
+                        <c:otherwise><fmt:message key="na" bundle="${resword}"/>
                         </c:otherwise>
                     </c:choose></b>
                 </td>
@@ -128,7 +129,7 @@
                         <c:when test="${studyEvent != null}">
                             <fmt:formatDate value="${studyEvent.dateStarted}" pattern="${dteFormat}"/>&nbsp;
                         </c:when>
-                        <c:otherwise>N/A
+                        <c:otherwise><fmt:message key="na" bundle="${resword}"/>
                         </c:otherwise>
                     </c:choose></b>
                 </td>
@@ -138,7 +139,7 @@
                         <c:when test="${crf != null}">
                             <c:out value="${crf.name}"/>
                         </c:when>
-                        <c:otherwise>N/A
+                        <c:otherwise><fmt:message key="na" bundle="${resword}"/>
                         </c:otherwise>
                     </c:choose></b>
                 </td>
@@ -217,7 +218,7 @@
                                             </c:if></b>
                                     </div>
                                     <div style="float: right; padding-left: 30px;">
-                                    	<fmt:message key="Last_updated" bundle="${resword}"/>: <b><fmt:formatDate value="${note.value.lastDateUpdated}" pattern="${dteFormat}"/> by <c:out value="${note.value.lastUpdator.name}"/></b><br>
+                                        <fmt:message key="Last_updated" bundle="${resword}"/>: <b><fmt:formatDate value="${note.value.lastDateUpdated}" pattern="${dteFormat}"/> <fmt:message key="updated_by" bundle="${resword}"/>: <c:out value="${note.value.lastUpdator.name}"/></b><br>
                                     	<fmt:message key="Assigned_to" bundle="${resword}"/>:&nbsp;&nbsp;  <b> <c:out value="${note.value.assignedUser.firstName}"/> <c:out value="${note.value.assignedUser.lastName}"/> (<c:out value ="${note.value.assignedUser.name}"/>)
                                     </div>
                                 </td>
@@ -225,7 +226,7 @@
                             <tr class="aka_stripes">
                                 <td class="aka_header_border" width="25%"><fmt:message key="ID" bundle="${resword}"/>: <b><c:out value="${note.value.id}"/></b></td>
                                 <td class="aka_header_border" width="25%"><fmt:message key="type" bundle="${resword}"/>: <b><c:out value="${note.value.disType.name}"/></b></td>
-                                <td class="aka_header_border" width="25%">Current Status: <b><c:out value="${note.value.resStatus.name}"/></b></td>
+                                <td class="aka_header_border" width="25%"><fmt:message key="current_status" bundle="${resword}"/>: <b><c:out value="${note.value.resStatus.name}"/></b></td>
                                 <td class="aka_header_border" width="25%"><fmt:message key="of_notes" bundle="${resword}"/>: <b><c:out value="${note.value.numChildren}" /></b></td>
                             </tr>
                         </table>
@@ -243,7 +244,7 @@
                                     <td class="table_cell_left" colspan="2" bgcolor="#f5f5f5" width="50%" valign="top"><b><c:out value="${child.description}"/></b></td>
                                     <td class="table_cell" bgcolor="#f5f5f5" align="left" width="25%" valign="top" nowrap><fmt:message key="status" bundle="${resword}"/>: <c:out value="${child.resStatus.name}"/></td>
                                     <td class="table_cell" bgcolor="#f5f5f5" width="25%" align="right" valign="top" nowrap>
-                                    	<fmt:formatDate value="${child.createdDate}" pattern="${dteFormat}"/> by <c:out value="${child.owner.name}"/><br>
+                                        <fmt:formatDate value="${child.createdDate}" pattern="${dteFormat}"/><br/><fmt:message key="created_by" bundle="${resword}"/>: <c:out value="${child.owner.name}"/><br>
                                     	<c:if test="${child.assignedUserId > 0}">
                                         <fmt:message key="Assigned_to" bundle="${resword}"/>: <c:out value="${child.assignedUser.firstName}"/> <c:out value="${child.assignedUser.lastName}"/> (<c:out value ="${child.assignedUser.name}"/>)
                                 </tr>

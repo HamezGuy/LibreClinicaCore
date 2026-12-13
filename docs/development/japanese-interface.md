@@ -13,13 +13,19 @@ changes the preference. The filter sets the servlet and JSTL locale, updates
 `ResourceBundleProvider` and removes the worker's mapping when the request
 finishes, including on failure.
 
-The login page and the shared navigation used by seven headers include
-`WEB-INF/jsp/include/interface-language.jsp`. The choice appears only when
+The login page, the anonymous account header, the shared navigation used
+by eleven headers and twenty standalone views and dialogs include
+`WEB-INF/jsp/include/interface-language.jsp`. A request flag prevents
+duplicate controls when an audit dialog is included in another view.
+The choice appears only when
 `InterfaceLanguages.INSTALLED.offersJapanese()` is true. The selector sends a
 separate POST to `/pages/accounts/interface-language` with a session token and
 the language code. The controller accepts only `en` or `ja`. The choice applies
 on the **next page** so changing languages neither resubmits an open form nor
-discards unsaved answers. A new session starts in English.
+discards unsaved answers. A new session starts in English. Only a 204
+confirms a selection. A timeout, failure or blocked request restores the
+last confirmed choice and lets the user retry. The current document keeps
+the language in which the server rendered it.
 
 ## Resource coverage
 
@@ -41,7 +47,7 @@ Putting the core JAR first during a manual test checks the wrong catalog.
 The three language-selector messages must also be present in the web
 module's English workflow bundle for the JSP to find them.
 
-The 13 December 2026 draft inventory covers 3,726 effective web keys.
+The 13 December 2026 draft inventory covers 3,732 effective web keys.
 Java Properties resolves historical duplicate English entries to the
 last value. Each Japanese draft contains one entry per effective key.
 
@@ -54,10 +60,10 @@ last value. Each Japanese draft contains one entry per effective key.
 | `notes` | 383 | 0 |
 | `page_messages` | 675 | 7 |
 | `terms` | 219 | 34 |
-| `words` | 1,782 | 44 |
+| `words` | 1,788 | 44 |
 | `workflow` | 157 | 1 |
 
-Of these entries, 3,609 contain Japanese characters. Another nine use
+Of these entries, 3,615 contain Japanese characters. Another nine use
 abbreviations or punctuation. The 108 unchanged values include codes,
 product names, date and file conventions, the English signature statement
 (`words.sure_to_sign_subject1`), the email disclaimer and the empty source
@@ -65,8 +71,13 @@ value `words.please_consult_the_ODM`. The separate licensing bundle is
 unchanged. Keeping the English format rules preserves existing inputs for
 this review. It does not establish Japanese calendar support.
 
-The repository contains 413 JSP files including shared fragments. Deployment
-and route mappings determine which pages a particular installation serves.
+The repository contains 413 JSP files including shared fragments. The
+13 December 2026 static inventory found 49 templates with an HTML or body
+tag under `WEB-INF/jsp`. Thirty-six have an include path to the selector.
+The thirteen exclusions cover eight print views, automatic authorization
+submission, two redirects, a timed close and binary download. The separate
+SiteMesh decorator wraps page content. Include paths alone do not establish
+which routes are deployed, which branches render or how the pages look.
 
 | Family | What to verify |
 | --- | --- |
@@ -82,6 +93,12 @@ controller against mock HTTP requests, sessions and an in-memory bundle
 source. It checks the draft families against the real English properties.
 It also exercises unavailable and malformed catalogs, an unsuccessful
 request on a reused thread, a foreign session token and an unfinished form.
+
+Run `node --test web/src/test/js/interface-language.test.mjs` from the root
+with Node 22 or newer to exercise the JSP script against a fake document
+and XMLHttpRequest. The same check follows literal JSP includes, keeps
+the chooser outside forms and lists the excluded document types. It does
+not execute a servlet container or verify rendered layouts.
 
 Before shipping an edition, review the translations in context, including
 messages assembled from fragments, hardcoded JSP and script text. Verify

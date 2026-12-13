@@ -43,6 +43,7 @@ function refreshMe() {
 //-->
 </script>
 <body onload="refreshMe()" class="popup_BG">
+<jsp:include page="../include/interface-language.jsp"/>
 
 <!-- for use with extract-refresh-header.jsp only  -->
 

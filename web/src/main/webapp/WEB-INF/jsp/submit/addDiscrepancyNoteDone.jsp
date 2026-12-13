@@ -30,6 +30,7 @@
 
 </head>
 <body class="popup_BG" style="margin: 25px;">
+<jsp:include page="../include/interface-language.jsp"/>
 <div style="float: left;"><h1 class="table_title_Submit"><fmt:message key="add_discrepancy_note" bundle="${resword}"/></h1></div>
 <div style="float: right;"><p><a href="#" onclick="javascript:window.close();"><fmt:message key="close_window" bundle="${resword}"/></a></p></div>
 <br clear="all">

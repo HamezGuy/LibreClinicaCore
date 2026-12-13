@@ -61,6 +61,7 @@
                         <div class="disabled_header"><img src="${pageContext.request.contextPath}/images/spacer.gif"/></div>
                         <!-- Logo -->
                         <div class="logo"><img src="${pageContext.request.contextPath}/images/Logo.gif" /></div>
+                        <jsp:include page="../include/interface-language.jsp"/>
                         <!-- Main Navigation -->
                         
 <!-- End Main Navigation -->

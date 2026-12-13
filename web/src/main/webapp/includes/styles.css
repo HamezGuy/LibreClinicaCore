@@ -1717,6 +1717,39 @@ div#sumBox table tr:first-child td { border-top-width: 0px;
 
 .header { height: 73px; }
 
+.interface-language {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 4px 8px;
+    line-height: 1.5;
+    color: #163e55;
+    background: #fff;
+    white-space: normal;
+}
+
+.interface-language select {
+    font: inherit;
+    margin: 0 8px;
+    min-height: 32px;
+}
+
+.interface-language select:focus {
+    outline: 2px solid #005f86;
+    outline-offset: 1px;
+}
+
+/* Leave the logo and the anonymous header's transparent overlay clear. */
+.header .interface-language {
+    margin-left: 160px;
+    position: relative;
+    z-index: 5;
+}
+
+@media print {
+    .interface-language { display: none !important; }
+}
+
 .oc_nav { 
    margin-left: 12px; 
    width: 875px;

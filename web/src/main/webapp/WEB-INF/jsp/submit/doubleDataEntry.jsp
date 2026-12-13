@@ -52,6 +52,7 @@
     <script type="text/JavaScript" language="JavaScript" src="includes/effects.js"></script>
 </head>
 <body class="aka_bodywidth" onload="document.getElementById('CRF_infobox_closed').style.display='block';document.getElementById('CRF_infobox_open').style.display='none';"  onunload="javascript:clsWin();">
+<jsp:include page="../include/interface-language.jsp"/>
 <div id="centralContainer" style=
   "padding-left:3em; margin-top:1em;background-color: white; color:black;">
 

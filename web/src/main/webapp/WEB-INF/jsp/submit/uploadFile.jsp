@@ -11,6 +11,8 @@
 <fmt:setBundle basename="org.akaza.openclinica.i18n.notes" var="restext"/>
 <fmt:setBundle basename="org.akaza.openclinica.i18n.words" var="resword"/>
 <fmt:setBundle basename="org.akaza.openclinica.i18n.workflow" var="resworkflow"/>
+<fmt:setBundle basename="org.akaza.openclinica.i18n.page_messages" var="respage"/>
+<fmt:message key="no_file_uploaded_please_specify_file" bundle="${respage}" var="missingFile"/>
 
 <link rel="stylesheet" href="includes/styles.css" type="text/css">
 
@@ -37,7 +39,7 @@
 	function checkForm(form) {
     var file_name = form.elements['file'].value;
      if(file_name==''){
-	 alert ("Select a file to upload!");
+	 alert(form.getAttribute("data-missing-file"));
 	 return false;}
 	 return true;
 }
@@ -45,6 +47,7 @@
 </script>
 
 <body>
+<jsp:include page="../include/interface-language.jsp"/>
 <br><br><br>
 	<div style="position:absolute;  left:20px; width: 600px;">
 <c:forEach var="message" items="${pageMessages}">
@@ -52,7 +55,8 @@
 </c:forEach>
 </div>
 <br><br><br>
-<form name="uploadForm" action="UploadFile" method="post" enctype="multipart/form-data" onsubmit="return checkForm(this)">
+<form name="uploadForm" action="UploadFile" method="post" enctype="multipart/form-data" onsubmit="return checkForm(this)"
+      data-missing-file="<c:out value='${missingFile}'/>">
 	<input type="hidden" name="itemId" value="${fileItemId}">
 	<input type="hidden" name="inputName" value="${inputName}">
 		<div style="position:absolute;  left:20px; width: 600px;">

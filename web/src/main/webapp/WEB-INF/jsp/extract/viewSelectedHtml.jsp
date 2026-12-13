@@ -22,6 +22,7 @@
 
 </head>
 <body class="popup_BG">
+<jsp:include page="../include/interface-language.jsp"/>
 
 <jsp:useBean scope='session' id='userBean' class='org.akaza.openclinica.bean.login.UserAccountBean'/>
 <jsp:useBean scope="request" id="eventlist" class="java.util.HashMap"/>

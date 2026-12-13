@@ -6,7 +6,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <fmt:setBundle basename="org.akaza.openclinica.i18n.words" var="resword"/>
 <fmt:setBundle basename="org.akaza.openclinica.i18n.format" var="resformat"/>
-<head><title><fmt:message key="openclinica" bundle="${resword}"/> interview</title>
+<head><title><fmt:message key="openclinica" bundle="${resword}"/> <fmt:message key="edit_interview_info" bundle="${resword}"/></title>
    <%-- <fmt:message key="view_data_entry" bundle="${resword}"/>--%>
     <link rel="stylesheet" href="includes/styles.css" type="text/css" media="screen">
 <%-- <link rel="stylesheet" href="includes/styles2.css" type="text/css">--%>
@@ -31,6 +31,7 @@
 </head>
 <body class="aka_bodywidth" onload="<c:if test='${popUpURL != ""}'>
 		openDNoteWindow('<c:out value="${popUpURL}" />');</c:if>">
+<jsp:include page="../include/interface-language.jsp"/>
 
 <div id="centralContainer" style=
   "padding-left:3em; margin-top:1em; background-color: white; color:black;">

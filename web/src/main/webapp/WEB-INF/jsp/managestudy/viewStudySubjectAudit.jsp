@@ -23,6 +23,7 @@
 <c:set var="dtetmeFormat"><fmt:message key="date_time_format_string" bundle="${resformat}"/></c:set>
 
 <body>
+<jsp:include page="../include/interface-language.jsp"/>
 <!-- Head Anchor-->
 <a name="root"></a>
 

@@ -22,6 +22,7 @@
 
 </head>
 <body class="popup_BG">
+<jsp:include page="../include/interface-language.jsp"/>
 <script language="JavaScript">
        <!--
          function leftnavExpand(strLeftNavRowElementName){
@@ -162,7 +163,7 @@
                <fmt:message key="yes" bundle="${resword}"/> 
              </c:when> 
              <c:otherwise>
-               No
+               <fmt:message key="no" bundle="${resword}"/>
              </c:otherwise> 
             </c:choose>&nbsp;
             </td> 

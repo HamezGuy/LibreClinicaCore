@@ -47,6 +47,7 @@
 <body class="aka_bodywidth" onload="
         <c:if test='${popUpURL != ""}'>
         openDNoteWindow('<c:out value="${popUpURL}" />');</c:if>document.getElementById('CRF_infobox_closed').style.display='block';document.getElementById('CRF_infobox_open').style.display='none';javascript:enableSubmit();" onunload="javascript:clsWin();">
+<jsp:include page="../include/interface-language.jsp"/>
 
 <%-- BWP:
  onload=

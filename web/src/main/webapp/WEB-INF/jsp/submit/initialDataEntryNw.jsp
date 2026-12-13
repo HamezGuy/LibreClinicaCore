@@ -54,6 +54,7 @@
 
 </head>
 <body class="aka_bodywidth" onload="<c:if test='${popUpURL != ""}'>openDNoteWindow('<c:out value="${popUpURL}" />');</c:if> document.getElementById('CRF_infobox_closed').style.display='block';document.getElementById('CRF_infobox_open').style.display='none';"  onunload="javascript:clsWin();" >
+<jsp:include page="../include/interface-language.jsp"/>
 
 <c:import url="../submit/showItemInputToolTipsJS.jsp"></c:import>
 
