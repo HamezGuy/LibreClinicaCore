@@ -14,9 +14,11 @@ import static org.junit.Assert.*;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Locale;
+import java.util.Properties;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpSession;
 import javax.servlet.jsp.jstl.core.Config;
@@ -79,10 +81,40 @@ public class InterfaceLanguageTest {
             }
             return getClass().getResourceAsStream("/org/akaza/openclinica/i18n/" + file);
         });
-        assertFalse(draft.incompleteFamilies().contains("admin"));
-        assertFalse(draft.incompleteFamilies().contains("workflow"));
-        assertFalse(draft.offersJapanese());
+        // Test the web module's bundles. Its WAR resources differ from the core
+        // JAR (including validation and migration messages and date formats).
+        assertTrue(draft.incompleteFamilies().toString(), draft.incompleteFamilies().isEmpty());
+        assertEquals(Locale.JAPANESE, draft.resolve("ja"));
         assertFalse(InterfaceLanguages.INSTALLED.offersJapanese());
+        assertEquals(Locale.ENGLISH, InterfaceLanguages.INSTALLED.resolve("ja"));
+    }
+
+    @Test
+    public void webDraftPreservesOriginalStatementsAndInputFormats() throws Exception {
+        assertEquals(webResource("format", false), webResource("format", true));
+        for (String key : Arrays.asList("disclaimer", "email_footer")) {
+            assertOriginal("page_messages", key);
+        }
+        assertOriginal("words", "sure_to_sign_subject1");
+        assertEquals("Language", webResource("workflow", false).getProperty("interface_language"));
+        assertEquals("表示言語", webResource("workflow", true).getProperty("interface_language"));
+    }
+
+    private void assertOriginal(String family, String key) throws IOException {
+        String source = webResource(family, false).getProperty(key);
+        assertNotNull(key, source);
+        assertEquals(key, source, webResource(family, true).getProperty(key));
+    }
+
+    private Properties webResource(String family, boolean draft) throws IOException {
+        String path = draft ? "/japanese-drafts/" + family + "_ja.properties"
+                : "/org/akaza/openclinica/i18n/" + family + ".properties";
+        Properties values = new Properties();
+        try (InputStream stream = getClass().getResourceAsStream(path)) {
+            assertNotNull(path, stream);
+            values.load(new InputStreamReader(stream, StandardCharsets.UTF_8));
+        }
+        return values;
     }
 
     @Test
