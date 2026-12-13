@@ -11,6 +11,8 @@ package org.akaza.openclinica.i18n.util;
 
 import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
@@ -20,30 +22,31 @@ public class ResourceBundleProvider {
      *
      * @author Nacho M. Castejon and Jose Martinez Garcia, BAP Health
      */
-    public static HashMap<Thread, Locale> localeMap = new HashMap<Thread, Locale>();
+    public static final Map<Thread, Locale> localeMap = new ConcurrentHashMap<>();
     /**
      * Contains the set of ResourceBundles associated to each locale.
      */
-    static HashMap<Locale, HashMap<String, ResourceBundle>> resBundleSetMap = new HashMap<Locale, HashMap<String, ResourceBundle>>();
+    private static final Map<Locale, Map<String, ResourceBundle>> resBundleSetMap = new ConcurrentHashMap<>();
 
-    public static void updateLocale(Locale l) {
-        //logger.info("* found locale " + l.getDisplayCountry() + " " + l.getDisplayLanguage());
-        localeMap.put(Thread.currentThread(), l);
-        if (!resBundleSetMap.containsKey(l)) {
+    public static void updateLocale(Locale locale) {
+        resBundleSetMap.computeIfAbsent(locale, l -> {
+            // English must use the base edition even on a Japanese JVM.
+            ResourceBundle.Control control = ResourceBundle.Control.getNoFallbackControl(ResourceBundle.Control.FORMAT_DEFAULT);
             HashMap<String, ResourceBundle> resBundleSet = new HashMap<String, ResourceBundle>();
-            resBundleSet.put("org.akaza.openclinica.i18n.admin", ResourceBundle.getBundle("org.akaza.openclinica.i18n.admin", l));
-            resBundleSet.put("org.akaza.openclinica.i18n.audit_events", ResourceBundle.getBundle("org.akaza.openclinica.i18n.audit_events", l));
-            resBundleSet.put("org.akaza.openclinica.i18n.exceptions", ResourceBundle.getBundle("org.akaza.openclinica.i18n.exceptions", l));
-            resBundleSet.put("org.akaza.openclinica.i18n.format", ResourceBundle.getBundle("org.akaza.openclinica.i18n.format", l));
-            resBundleSet.put("org.akaza.openclinica.i18n.page_messages", ResourceBundle.getBundle("org.akaza.openclinica.i18n.page_messages", l));
-            resBundleSet.put("org.akaza.openclinica.i18n.notes", ResourceBundle.getBundle("org.akaza.openclinica.i18n.notes", l));
-            resBundleSet.put("org.akaza.openclinica.i18n.terms", ResourceBundle.getBundle("org.akaza.openclinica.i18n.terms", l));
-            resBundleSet.put("org.akaza.openclinica.i18n.words", ResourceBundle.getBundle("org.akaza.openclinica.i18n.words", l));
-            resBundleSet.put("org.akaza.openclinica.i18n.workflow", ResourceBundle.getBundle("org.akaza.openclinica.i18n.workflow", l));
+            resBundleSet.put("org.akaza.openclinica.i18n.admin", ResourceBundle.getBundle("org.akaza.openclinica.i18n.admin", l, control));
+            resBundleSet.put("org.akaza.openclinica.i18n.audit_events", ResourceBundle.getBundle("org.akaza.openclinica.i18n.audit_events", l, control));
+            resBundleSet.put("org.akaza.openclinica.i18n.exceptions", ResourceBundle.getBundle("org.akaza.openclinica.i18n.exceptions", l, control));
+            resBundleSet.put("org.akaza.openclinica.i18n.format", ResourceBundle.getBundle("org.akaza.openclinica.i18n.format", l, control));
+            resBundleSet.put("org.akaza.openclinica.i18n.page_messages", ResourceBundle.getBundle("org.akaza.openclinica.i18n.page_messages", l, control));
+            resBundleSet.put("org.akaza.openclinica.i18n.notes", ResourceBundle.getBundle("org.akaza.openclinica.i18n.notes", l, control));
+            resBundleSet.put("org.akaza.openclinica.i18n.terms", ResourceBundle.getBundle("org.akaza.openclinica.i18n.terms", l, control));
+            resBundleSet.put("org.akaza.openclinica.i18n.words", ResourceBundle.getBundle("org.akaza.openclinica.i18n.words", l, control));
+            resBundleSet.put("org.akaza.openclinica.i18n.workflow", ResourceBundle.getBundle("org.akaza.openclinica.i18n.workflow", l, control));
             resBundleSet.put("org.akaza.openclinica.i18n.licensing", ResourceBundle.getBundle("org.akaza.openclinica.i18n.licensing", l));
 
-            resBundleSetMap.put(l, resBundleSet);
-        }
+            return resBundleSet;
+        });
+        localeMap.put(Thread.currentThread(), locale);
     }
 
     public static Locale getLocale() {

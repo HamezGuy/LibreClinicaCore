@@ -1,38 +1,45 @@
 # Japanese interface readiness
 
-The Java web application currently falls back to English for Japanese requests.
-Its language is independent of any frontend that connects to the same database.
+The Java web app defaults to English. The EDC installation leaves the legacy
+Java web and SOAP applications off. Its optional `soap` profile packages both.
+Standalone installations can serve the JSP application at `/libreclinica`.
 
-The default EDC installation leaves the Java web and SOAP applications off.
-Its optional `soap` profile packages both. Standalone LibreClinica installations
-can also serve the JSP application at `/libreclinica`. Check the actual deployment
-and its route mappings before drawing conclusions about which pages users see.
+## Language selection
 
-## How the web application selects a locale
+`LocaleFilter` maps to all requests. `LocaleResolver` reads an explicit,
+session-only preference, independently of the browser language and any study
+assignment. The request keeps its rendering locale even if a different tab
+changes the preference. The filter sets the servlet and JSTL locale, updates
+`ResourceBundleProvider` and removes the worker's mapping when the request
+finishes, including on failure.
 
-* `web/src/main/webapp/WEB-INF/web.xml` maps `LocaleFilter` to every request.
-  The filter calls `LocaleResolver.resolveLocale` with the browser's locale list
-  and writes the result to the existing session and JSTL. Calling
-  `LocaleResolver.getLocale` elsewhere can read a session value, but the next
-  request through the filter will overwrite it.
-* `core/src/main/java/org/akaza/openclinica/i18n/core/LocaleResolver.java`
-  requires a matching language for nine bundle families. The base English
-  properties have no locale suffix and cannot qualify as Japanese.
-* `ResourceBundleProvider` in the adjacent `i18n/util` package resolves
-  `getTextsBundle` to `notes`. The provider also loads `licensing` separately.
-  The locale check verifies each bundle's language, without checking that
-  every key has a translation. A partial translation can inherit English keys.
-* Authentication and logout paths in
-  `OpenClinicaUsernamePasswordAuthenticationFilter` and
-  `OpenClinicaSessionRegistryImpl` set the provider locale to English.
-  Keep audit data separate from the language of its presentation.
+The login page and the shared navigation used by seven headers include
+`WEB-INF/jsp/include/interface-language.jsp`. The choice appears only when
+`InterfaceLanguages.INSTALLED.offersJapanese()` is true. The selector sends a
+separate POST to `/pages/accounts/interface-language` with a session token and
+the language code. The controller accepts only `en` or `ja`. The choice applies
+on the **next page** so changing languages neither resubmits an open form nor
+discards unsaved answers. A new session starts in English.
 
-## Required work before offering 日本語
+## Resource coverage
 
-At revision `447ea13d`, the web source includes 413 JSP files, including shared
-fragments. This is a source count. It does not establish how many screens are
-reachable. None of the nine required Japanese families is present in
-`core/src/main/resources/org/akaza/openclinica/i18n/`.
+`core/src/main/java/org/akaza/openclinica/i18n/core/InterfaceLanguages.java`
+checks each required family directly at class loading. It reads the base and
+`*_ja.properties` files under `org/akaza/openclinica/i18n/` on the classpath
+without Java resource inheritance. It rejects missing or unreadable files,
+missing or extra keys, duplicate Japanese keys, blank translations of nonblank
+text and argument mismatches. `incompleteFamilies()` reports the affected
+families. This is a structural check. It cannot certify translation quality,
+clinical meaning, calendar behavior or role-specific page layout.
+
+The production resource path contains no Japanese edition. Drafts for
+`admin` and `workflow` are in `web/src/test/resources/japanese-drafts/`
+and cannot activate the selector. These two families cover 224 effective
+source keys. The remaining seven families require translation and testing.
+The separate licensing bundle and stored formats are unchanged.
+
+The repository contains 413 JSP files including shared fragments. Deployment
+and route mappings determine which pages a particular installation serves.
 
 | Family | What to verify |
 | --- | --- |
@@ -41,19 +48,19 @@ reachable. None of the nine required Japanese families is present in
 | `audit_events`, `terms` | Display terminology, with original event codes, signed wording and historical entries preserved |
 | `format` | Date parsing and rendering, calendar assets, validation expressions and export round trips |
 
-1. Check full key and placeholder coverage for each `*_ja.properties` file
-   against its base file, independently of Java fallback. Review the licensing
-   text separately. Inspect hardcoded JSP and script text, including login and
-   each role's header. The current format bundle selects `calendar-en.js`
-   and includes regular expressions for English month abbreviations.
-2. Support an explicit English or 日本語 selection in the request filter and
-   the shared headers. Use English when no choice exists. Keep the selected
-   locale consistent in the session, thread, response and JSTL. Verify that
-   changing language preserves unsaved entries and never replays a form.
-3. Test English and Japanese sessions on reused worker threads, sign-in and
-   sign-out, missing keys and incomplete bundles. With synthetic records,
-   check the audit view, an entered date and a saved coded answer in both
-   languages. Compare original values, timestamps and identifiers.
-4. Exercise the enabled paths in a separate test installation. Verify each
-   served page and dialog at desktop and phone widths before making a
-   deployment-wide coverage claim.
+## Verification
+
+`InterfaceLanguageTest` exercises the actual resolver, filter and Spring
+controller against mock HTTP requests, sessions and an in-memory bundle
+source. It checks the draft families against the real English properties.
+It also exercises unavailable and malformed catalogs, an unsuccessful
+request on a reused thread, a foreign session token and an unfinished form.
+
+Before shipping an edition, review the translations in context, including
+hardcoded JSP and script text. Verify date parsing, calendar assets and exports
+against the installation. The current format bundle references
+`calendar-en.js` and includes regular expressions for English month names.
+Authentication and logout code set an English locale for some operations.
+Check signed wording, original event codes, history, timestamps and identifiers
+with synthetic records. Inspect the enabled pages and dialogs at desktop and
+phone widths before making a deployment-wide coverage claim.

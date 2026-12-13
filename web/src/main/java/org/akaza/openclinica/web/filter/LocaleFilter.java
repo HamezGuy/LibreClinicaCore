@@ -24,49 +24,45 @@ import javax.servlet.http.HttpSession;
 import javax.servlet.jsp.jstl.core.Config;
 
 import org.akaza.openclinica.i18n.core.LocaleResolver;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.akaza.openclinica.i18n.core.InterfaceLanguages;
+import org.akaza.openclinica.i18n.util.ResourceBundleProvider;
 
-/**
- * Filter for applying the OpenClinica's Locale
- *
- * @since Jan. 2012
- */
-// @author ywang
+/** Sets a single rendering locale for the servlet, JSTL, and the request worker. */
 public final class LocaleFilter implements Filter {
-    private final Logger logger = LoggerFactory.getLogger(getClass().getName());
+    private final InterfaceLanguages languages;
 
-    /**
-     * Save customized Locale into session for Locale attribute and fmt Locale; and set response Locale
-     */
+    public LocaleFilter() {
+        this(InterfaceLanguages.INSTALLED);
+    }
+
+    LocaleFilter(InterfaceLanguages languages) {
+        this.languages = languages;
+    }
+
+    @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        HttpServletRequest req = (HttpServletRequest)request;
-        HttpServletResponse resp = (HttpServletResponse)response;
-        updateLocale(req,resp,LocaleResolver.resolveLocale(req));
-        if (chain != null)  {
-          chain.doFilter(request, response);
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse resp = (HttpServletResponse) response;
+        Locale locale = LocaleResolver.resolveLocale(req, languages);
+        req.setAttribute("offersJapanese", languages.offersJapanese());
+        req.setAttribute("interfaceLanguage", locale.getLanguage());
+        Config.set(req, Config.FMT_LOCALE, locale);
+        resp.setLocale(locale);
+        HttpSession session = req.getSession(false);
+        if (session != null) {
+            session.setAttribute(LocaleResolver.getLocaleSessionAttributeName(), locale);
+            Config.set(session, Config.FMT_LOCALE, locale);
+        }
+
+        try {
+            ResourceBundleProvider.updateLocale(locale);
+            chain.doFilter(request, response);
+        } finally {
+            ResourceBundleProvider.localeMap.remove(Thread.currentThread());
         }
     }
 
-    public void init(FilterConfig filterConfig) throws ServletException {
-    }
-
-    public void destroy() {
-    }
-
-    private void updateLocale(HttpServletRequest request, HttpServletResponse response, Locale locale) {
-        if(locale != null) {
-            HttpSession session = request.getSession(false);
-            if(session != null) {
-                session.setAttribute(LocaleResolver.getLocaleSessionAttributeName(), locale);
-                Config.set(session, Config.FMT_LOCALE, locale);
-                if(response != null)    response.setLocale(locale);
-            } else {
-                logger.debug("Locale can not be saved into session because session is null.");
-            }
-        } else {
-            logger.debug("No Locale updating has been done because passed Locale is null.");
-        }
-    }
+    @Override public void init(FilterConfig config) {}
+    @Override public void destroy() {}
 }

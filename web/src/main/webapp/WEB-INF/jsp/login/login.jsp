@@ -91,6 +91,7 @@ session.setAttribute("factorService", factorService);
             <div id="loginBox">
             <!-- Login box contents -->
                 <div id="login">
+                    <jsp:include page="../include/interface-language.jsp"/>
                     <form action="<c:url value='/j_spring_security_check'/>" method="post">
                         <h1><fmt:message key="login" bundle="${resword}"/></h1>
                         <b><fmt:message key="user_name" bundle="${resword}"/></b>

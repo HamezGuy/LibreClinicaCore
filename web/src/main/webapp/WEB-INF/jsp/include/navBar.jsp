@@ -76,6 +76,7 @@ session.setAttribute("coreResources", coreResources);
 </c:if>
 
 <!-- Main Navigation -->
+     <jsp:include page="interface-language.jsp"/>
      <div class="oc_nav">
         <div id="StudyInfo">
             <c:choose>
