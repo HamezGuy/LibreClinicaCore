@@ -27,6 +27,7 @@ import org.akaza.openclinica.i18n.core.InterfaceLanguages;
 import org.akaza.openclinica.i18n.core.LocaleResolver;
 import org.akaza.openclinica.i18n.util.ResourceBundleProvider;
 import org.junit.Test;
+import org.springframework.format.support.FormattingConversionService;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockHttpSession;
@@ -154,7 +155,11 @@ public class InterfaceLanguageTest {
         MockHttpSession session = new MockHttpSession();
         String token = InterfaceLanguageController.preferenceToken(session);
         LocaleFilter filter = new LocaleFilter(new InterfaceLanguages(InterfaceLanguageTest::synthetic));
-        MockMvc app = MockMvcBuilders.standaloneSetup(controller).addFilters(filter).build();
+        // Match pages-servlet.xml's manual handler setup. Spring's default date
+        // formatters require YearMonth, which the application's Joda-Time 1.6 lacks.
+        MockMvc app = MockMvcBuilders.standaloneSetup(controller)
+                .setConversionService(new FormattingConversionService())
+                .addFilters(filter).build();
         String route = "/accounts/interface-language";
         app.perform(get(route).session(session).param("language", "ja")).andExpect(status().isMethodNotAllowed());
         app.perform(post(route).session(session).header("X-Interface-Language", "ja")).andExpect(status().isForbidden());
